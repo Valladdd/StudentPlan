@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Activity;
+use Illuminate\Http\Request;
+
+class ActivityController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Activity::where('user_id', $request->user()->id);
+        if ($request->filled('q')) $query->where('title', 'like', '%'.$request->q.'%');
+        if ($request->filled('category')) $query->where('category', $request->category);
+        if ($request->filled('date')) $query->whereDate('starts_at', $request->date);
+        $activities = $query->orderByRaw('is_done asc')->orderByRaw('COALESCE(due_at, starts_at) asc')->get();
+        $userActivities = Activity::where('user_id', $request->user()->id);
+        return view('welcome', ['activities' => $activities, 'total' => (clone $userActivities)->count(), 'done' => (clone $userActivities)->where('is_done', true)->count(), 'upcoming' => (clone $userActivities)->where('is_done', false)->whereBetween('due_at', [now(), now()->addDays(2)])->count()]);
+    }
+
+    public function store(Request $request)
+    {
+        $request->user()->activities()->create($this->validated($request));
+        return back()->with('success', 'Aktivitas berhasil ditambahkan.');
+    }
+
+    public function update(Request $request, Activity $activity)
+    {
+        $this->ensureOwner($request, $activity);
+        $activity->update($this->validated($request));
+        return back()->with('success', 'Aktivitas berhasil diperbarui.');
+    }
+
+    public function toggle(Request $request, Activity $activity)
+    {
+        $this->ensureOwner($request, $activity);
+        $activity->update(['is_done' => !$activity->is_done]);
+        return back()->with('success', 'Status aktivitas diperbarui.');
+    }
+
+    public function destroy(Request $request, Activity $activity)
+    {
+        $this->ensureOwner($request, $activity);
+        $activity->delete();
+        return back()->with('success', 'Aktivitas dihapus.');
+    }
+
+    private function ensureOwner(Request $request, Activity $activity): void
+    {
+        abort_unless($activity->user_id === $request->user()->id, 404);
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate([
+            'title' => ['required', 'string', 'max:120'],
+            'category' => ['required', 'in:Tugas,Kuliah,Organisasi,Praktikum,Janji temu,Lainnya'],
+            'description' => ['nullable', 'string', 'max:1000'],
+            'starts_at' => ['nullable', 'date'],
+            'due_at' => ['nullable', 'date'],
+            'priority' => ['required', 'in:Rendah,Normal,Tinggi'],
+        ]);
+    }
+}
