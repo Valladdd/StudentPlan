@@ -13,6 +13,8 @@ class ActivityController extends Controller
         if ($request->filled('q')) $query->where('title', 'like', '%'.$request->q.'%');
         if ($request->filled('category')) $query->where('category', $request->category);
         if ($request->filled('date')) $query->whereDate('starts_at', $request->date);
+        if ($request->input('status') === 'active') $query->where('is_done', false);
+        if ($request->input('status') === 'done') $query->where('is_done', true);
         $activities = $query->orderByRaw('is_done asc')->orderByRaw('COALESCE(due_at, starts_at) asc')->get();
         $userActivities = Activity::where('user_id', $request->user()->id);
         return view('welcome', ['activities' => $activities, 'total' => (clone $userActivities)->count(), 'done' => (clone $userActivities)->where('is_done', true)->count(), 'upcoming' => (clone $userActivities)->where('is_done', false)->whereBetween('due_at', [now(), now()->addDays(2)])->count()]);
@@ -62,3 +64,8 @@ class ActivityController extends Controller
         ]);
     }
 }
+
+
+
+
+
