@@ -19,7 +19,10 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'phone' => ['nullable', 'string', 'max:30'],
+            'university' => ['nullable', 'string', 'max:150'],
+            'faculty' => ['nullable', 'string', 'max:120'],
             'study_program' => ['nullable', 'string', 'max:120'],
+            'semester' => ['nullable', 'integer', 'between:1,14'],
             'bio' => ['nullable', 'string', 'max:500'],
         ]);
 
