@@ -10,19 +10,46 @@ class ActivityController extends Controller
     public function index(Request $request)
     {
         $query = Activity::where('user_id', $request->user()->id);
-        if ($request->filled('q')) $query->where('title', 'like', '%'.$request->q.'%');
-        if ($request->filled('category')) $query->where('category', $request->category);
-        if ($request->filled('date')) $query->whereDate('starts_at', $request->date);
-        if ($request->input('status') === 'active') $query->where('is_done', false);
-        if ($request->input('status') === 'done') $query->where('is_done', true);
-        $activities = $query->orderByRaw('is_done asc')->orderByRaw('COALESCE(due_at, starts_at) asc')->get();
+        if ($request->filled('q')) {
+            $query->where('title', 'like', '%'.$request->q.'%');
+        }
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+        if ($request->filled('date')) {
+            $query->whereDate('starts_at', $request->date);
+        }
+        if ($request->input('status') === 'active') {
+            $query->where('is_done', false);
+        }
+        if ($request->input('status') === 'done') {
+            $query->where('is_done', true);
+        }
+        $activities = $query
+            ->orderByRaw('is_done asc')
+            ->orderByRaw('COALESCE(due_at, starts_at) asc')
+            ->get();
         $userActivities = Activity::where('user_id', $request->user()->id);
-        return view('welcome', ['activities' => $activities, 'total' => (clone $userActivities)->count(), 'done' => (clone $userActivities)->where('is_done', true)->count(), 'upcoming' => (clone $userActivities)->where('is_done', false)->whereBetween('due_at', [now(), now()->addDays(2)])->count()]);
+        $editingActivity = $request->old('_activity_id')
+            ? $request->user()->activities()->find($request->old('_activity_id'))
+            : null;
+
+        return view('welcome', [
+            'activities' => $activities,
+            'editingActivity' => $editingActivity,
+            'total' => (clone $userActivities)->count(),
+            'done' => (clone $userActivities)->where('is_done', true)->count(),
+            'upcoming' => (clone $userActivities)
+                ->where('is_done', false)
+                ->whereBetween('due_at', [now(), now()->addDays(2)])
+                ->count(),
+        ]);
     }
 
     public function store(Request $request)
     {
         $request->user()->activities()->create($this->validated($request));
+
         return back()->with('success', 'Aktivitas berhasil ditambahkan.');
     }
 
@@ -30,13 +57,15 @@ class ActivityController extends Controller
     {
         $this->ensureOwner($request, $activity);
         $activity->update($this->validated($request));
+
         return back()->with('success', 'Aktivitas berhasil diperbarui.');
     }
 
     public function toggle(Request $request, Activity $activity)
     {
         $this->ensureOwner($request, $activity);
-        $activity->update(['is_done' => !$activity->is_done]);
+        $activity->update(['is_done' => ! $activity->is_done]);
+
         return back()->with('success', 'Status aktivitas diperbarui.');
     }
 
@@ -44,6 +73,7 @@ class ActivityController extends Controller
     {
         $this->ensureOwner($request, $activity);
         $activity->delete();
+
         return back()->with('success', 'Aktivitas dihapus.');
     }
 
@@ -64,8 +94,3 @@ class ActivityController extends Controller
         ]);
     }
 }
-
-
-
-
-

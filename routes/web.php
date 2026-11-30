@@ -21,4 +21,3 @@ Route::middleware('auth')->group(function () {
     Route::patch('/activities/{activity}/toggle', [ActivityController::class, 'toggle'])->name('activities.toggle');
     Route::delete('/activities/{activity}', [ActivityController::class, 'destroy'])->name('activities.destroy');
 });
-

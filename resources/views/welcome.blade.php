@@ -1,14 +1,228 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudentPlan — Atur hari, capai tujuan</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><style>
-:root{--ink:#202729;--muted:#84908e;--bg:#f5f7f4;--green:#497a66;--pale:#e7f0e8;--line:#e7ebe6;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}.shell{max-width:1220px;margin:auto;padding:34px 30px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}.brand{font:800 23px Manrope;letter-spacing:-1px}.brand span{color:var(--green)}.brand small{display:block;font:500 11px 'DM Sans';color:var(--muted);letter-spacing:0;margin-top:3px}.today{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:12px;color:#65716d;font-size:12px}.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:var(--green);font-weight:700}.welcome h1{font:700 31px Manrope;letter-spacing:-1.2px;margin:7px 0}.welcome p{color:var(--muted);margin:0}.primary{border:0;border-radius:11px;background:var(--green);color:white;padding:12px 17px;font-weight:700;cursor:pointer}.primary:hover{background:#37634f}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:28px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px}.stat{padding:19px 20px}.statlabel{font-size:12px;color:var(--muted)}.statnum{font:700 26px Manrope;margin-top:9px}.statnum em{font:500 12px 'DM Sans';font-style:normal;color:var(--muted);margin-left:5px}.content{display:grid;grid-template-columns:1fr 290px;gap:18px}.panel{padding:21px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel h2{font:700 16px Manrope;margin:0}.count{font-size:11px;color:var(--muted);background:var(--bg);padding:6px 9px;border-radius:20px}.filters{display:flex;gap:8px;margin-bottom:13px}.filters input,.filters select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:white;color:#65716d;min-width:0}.filters input{flex:1}.filters button{border:1px solid var(--line);background:white;border-radius:9px;padding:0 12px;color:var(--green);cursor:pointer}.activity{display:flex;gap:13px;padding:15px 2px;border-top:1px solid var(--line);align-items:flex-start}.check{width:19px;height:19px;border-radius:6px;border:1.5px solid #cad4cd;background:white;cursor:pointer;flex:none;margin-top:2px;color:white}.check.done{background:var(--green);border-color:var(--green)}.activity-main{min-width:0;flex:1}.activity-title{font-weight:700;font-size:13px}.activity-title.isdone{text-decoration:line-through;color:#98a19d}.meta{color:var(--muted);font-size:11px;margin-top:6px}.badge{display:inline-block;border-radius:5px;padding:4px 7px;background:#f1f4f1;color:#64716b;font-size:10px;margin-right:5px}.priority-Tinggi{background:#fbebe8;color:#b65c4e}.priority-Normal{background:#fff4df;color:#a17d3d}.priority-Rendah{background:#edf4ee;color:#5e866e}.urgent{background:#fff0ed;color:#b75d4d}.soon{background:#fff5df;color:#a47c32}.rowactions{display:flex;gap:5px}.iconbtn{border:0;background:transparent;color:#84908e;cursor:pointer;font-size:12px;padding:3px}.empty{text-align:center;padding:40px 10px;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin-bottom:6px}.side h3{font:700 13px Manrope;margin:0 0 14px}.tip{background:#f3f7f2;border-radius:12px;padding:14px;margin:10px 0}.tip b{font-size:12px}.tip p{font-size:11px;line-height:1.6;color:#75817b;margin:6px 0 0}.progress{height:7px;background:#e9eeea;border-radius:9px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:9px}.flash{background:#e8f3ea;color:#427455;padding:11px 14px;border-radius:10px;margin:-30px 0 20px}.error{font-size:11px;color:#b65348}.modal{display:none;position:fixed;inset:0;background:#15201c77;align-items:center;justify-content:center;padding:18px;z-index:3}.modal.open{display:flex}.dialog{background:white;width:min(500px,100%);border-radius:18px;padding:23px}.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialogtop h2{font:700 18px Manrope;margin:0}.close{border:0;background:var(--bg);border-radius:9px;padding:6px 10px;cursor:pointer}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#6f7b75;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:white}.field textarea{resize:vertical}.datecontrol{display:flex;flex-direction:column;gap:7px}.datecontrol input{width:100%}.datehelp{font-size:11px;color:var(--muted);margin:0}.dateok{display:none;align-self:flex-end;border:0;border-radius:8px;background:var(--green);color:white;padding:8px 16px;font-weight:700;cursor:pointer}.dateok:hover{background:#37634f}.dateok.visible{display:block}.dateok.confirmed{background:#e7f0e8;color:var(--green)}.submitrow{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.secondary{border:1px solid var(--line);background:white;padding:10px 14px;border-radius:9px;cursor:pointer}.footnote{text-align:center;color:#a0a9a4;font-size:11px;margin-top:24px}@media(max-width:800px){.content{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats{gap:8px}.stat{padding:14px}.welcome h1{font-size:25px}}@media(max-width:540px){.shell{padding:22px 15px 40px}.top{margin-bottom:30px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.welcome{align-items:start;gap:12px;flex-direction:column}.filters{flex-wrap:wrap}.filters input{flex-basis:100%}.panel{padding:16px}.side{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
-</style></head><body><main class="shell"><header class="top"><div class="brand">student<span>plan</span><small>ruang kecil untuk rencana besarmu</small></div><div style="display:flex;align-items:center;gap:12px"><span class="today">{{ now()->translatedFormat('l, d F Y') }}</span><a class="secondary" style="padding:9px 12px;text-decoration:none;color:inherit" href="{{ route('profile.edit') }}">Profil</a><form method="POST" action="{{ route('logout') }}">@csrf <button class="secondary" style="padding:9px 12px">Keluar</button></form></div></header>
-@if(session('success'))<div class="flash">{{ session('success') }}</div>@endif
-<section class="welcome"><div><div class="eyebrow">Rencanakan dengan tenang</div><h1>Hai, {{ auth()->user()->name }}! Siap atur harimu?</h1><p>Satu tempat untuk semua hal penting dalam kehidupan kampusmu.</p></div><button class="primary" onclick="openCreate()">+ &nbsp;Tambah aktivitas</button></section>
-<section class="stats"><div class="stat"><div class="statlabel">Semua aktivitas</div><div class="statnum">{{ $total }}<em>tercatat</em></div></div><div class="stat"><div class="statlabel">Perlu perhatian · 48 jam</div><div class="statnum">{{ $upcoming }}<em>mendekat</em></div></div><div class="stat"><div class="statlabel">Sudah diselesaikan</div><div class="statnum">{{ $done }}<em>dari {{ $total }}</em></div></div></section>
-<div class="content"><section class="panel"><div class="panelhead"><h2>Daftar aktivitas</h2><span class="count">{{ $activities->count() }} aktivitas</span></div><form class="filters" method="GET"><input type="search" name="q" placeholder="Cari aktivitas..." value="{{ request('q') }}"><select name="category"><option value="">Semua kategori</option>@foreach(['Tugas','Kuliah','Organisasi','Praktikum','Janji temu','Lainnya'] as $cat)<option @selected(request('category')===$cat)>{{ $cat }}</option>@endforeach</select><input aria-label="Filter tanggal" type="date" name="date" value="{{ request('date') }}"><select name="status" aria-label="Filter status"><option value="">Semua status</option><option value="active" @selected(request('status')==='active')>Belum selesai</option><option value="done" @selected(request('status')==='done')>Selesai</option></select><button type="submit">Terapkan</button>@if(request()->hasAny(['q','category','date','status']))<a href="{{ route('activities.index') }}">Reset</a>@endif</form>
-@forelse($activities as $activity)<article class="activity"><form method="POST" action="{{ route('activities.toggle',$activity) }}">@csrf @method('PATCH')<button class="check {{ $activity->is_done?'done':'' }}" aria-label="Tandai selesai">{{ $activity->is_done?'&#10003;':'' }}</button></form><div class="activity-main"><div class="activity-title {{ $activity->is_done?'isdone':'' }}">{{ $activity->title }}</div><div class="meta"><span class="badge">{{ $activity->category }}</span><span class="badge priority-{{ $activity->priority }}">{{ $activity->priority }}</span>@if($activity->due_at)<span class="badge {{ $activity->urgency==='Terlambat'?'urgent':($activity->urgency==='Segera'?'soon':'') }}">{{ $activity->urgency==='Terlambat'?'Terlambat':($activity->urgency==='Segera'?'Segera · ':'Deadline · ').$activity->due_at->translatedFormat('d M, H:i') }}</span>@endif</div>@if($activity->description)<div class="meta">{{ $activity->description }}</div>@endif</div><div class="rowactions"><button class="iconbtn" type="button" onclick="editActivity({{ Js::from($activity) }})" title="Edit">Edit</button><form method="POST" action="{{ route('activities.destroy',$activity) }}" onsubmit="return confirm('Hapus aktivitas ini?')">@csrf @method('DELETE')<button class="iconbtn" title="Hapus">Hapus</button></form></div></article>@empty<div class="empty"><strong>Belum ada aktivitas di sini</strong>Tambahkan tugas atau kegiatan supaya semua rencanamu tercatat.</div>@endforelse
-</section><aside class="panel side"><div><h3>Rencana lebih ringan</h3><div class="tip"><b>Mulai dari yang penting</b><p>Beri prioritas tinggi pada tugas dengan deadline dekat agar mudah terlihat.</p></div><div class="tip"><b>Catat selagi ingat</b><p>Masukkan kuliah, praktikum, rapat, dan janji temu di satu daftar.</p></div></div><div><h3>Progres selesai</h3><div class="meta">{{ $done }} dari {{ $total }} aktivitas</div><div class="progress"><i style="width:{{ $total ? round($done/$total*100) : 0 }}%"></i></div><div class="meta" style="margin-top:7px">{{ $total ? round($done/$total*100) : 0 }}% terselesaikan</div></div></aside></div><footer class="footnote">StudentPlan · sedikit lebih teratur, satu hari pada satu waktu.</footer></main>
-<div class="modal" id="activityModal" onclick="if(event.target===this)closeModal()"><section class="dialog"><div class="dialogtop"><h2 id="formTitle">Tambah aktivitas</h2><button class="close" type="button" onclick="closeModal()">?</button></div><form id="activityForm" method="POST" action="{{ route('activities.store') }}">@csrf <input type="hidden" name="_method" id="formMethod" value="POST"><div class="formgrid"><div class="field full"><label>Nama aktivitas</label><input name="title" id="title" required maxlength="120" placeholder="Contoh: Kumpulkan laporan praktikum"></div><div class="field"><label>Kategori</label><select name="category" id="category" required>@foreach(['Tugas','Kuliah','Organisasi','Praktikum','Janji temu','Lainnya'] as $cat)<option>{{ $cat }}</option>@endforeach</select></div><div class="field"><label>Prioritas</label><select name="priority" id="priority"><option>Normal</option><option>Tinggi</option><option>Rendah</option></select></div><div class="field"><label>Waktu kegiatan</label><div class="datecontrol"><input type="datetime-local" name="starts_at" id="starts_at"><p class="datehelp">Atur tanggal dan waktu kegiatan di sini.</p><button type="button" class="dateok" data-confirm-for="starts_at">Oke</button></div></div><div class="field"><label>Deadline</label><div class="datecontrol"><input type="datetime-local" name="due_at" id="due_at"><p class="datehelp">Atur tanggal dan waktu deadline di sini.</p><button type="button" class="dateok" data-confirm-for="due_at">Oke</button></div></div><div class="field full"><label>Catatan (opsional)</label><textarea name="description" id="description" rows="3" maxlength="1000" placeholder="Lokasi, bahan yang perlu disiapkan, atau detail lain"></textarea></div></div><div class="submitrow"><button type="button" class="secondary" onclick="closeModal()">Batal</button><button class="primary">Simpan aktivitas</button></div></form></section></div>
-<script>const modal=document.getElementById('activityModal'),form=document.getElementById('activityForm');function openCreate(){form.action='{{ route('activities.store') }}';document.getElementById('formMethod').value='POST';document.getElementById('formTitle').textContent='Tambah aktivitas';form.reset();dateFields.forEach(id=>setDateConfirmation(id,false));modal.classList.add('open')}function closeModal(){modal.classList.remove('open')}const dateFields=['starts_at','due_at'];function setDateConfirmation(id,confirmed){const field=document.getElementById(id),button=document.querySelector('[data-confirm-for="'+id+'"]');button.classList.toggle('visible',!!field.value);button.classList.toggle('confirmed',confirmed);button.textContent='Oke';field.dataset.confirmed=confirmed?'true':'false'}dateFields.forEach(id=>{document.getElementById(id).addEventListener('input',()=>setDateConfirmation(id,false));document.querySelector('[data-confirm-for="'+id+'"]').addEventListener('click',()=>setDateConfirmation(id,true))});form.addEventListener('submit',event=>{const pending=dateFields.find(id=>document.getElementById(id).value&&document.getElementById(id).dataset.confirmed!=='true');if(pending){event.preventDefault();document.querySelector('[data-confirm-for="'+pending+'"]').focus()}});function editActivity(a){form.action='/activities/'+a.id;document.getElementById('formMethod').value='PUT';document.getElementById('formTitle').textContent='Edit aktivitas';for(const k of ['title','category','priority','description'])document.getElementById(k).value=a[k]||'';for(const k of dateFields){document.getElementById(k).value=a[k]?a[k].slice(0,16):'';setDateConfirmation(k,true)}modal.classList.add('open')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});</script></body></html>
-
-
+<html lang="id">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>StudentPlan â€” Atur hari, capai tujuan</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset('css/studentplan.css') }}">
+    </head>
+    <body>
+        <main class="shell">
+            <header class="top">
+                <div class="brand">student<span>plan</span><small>ruang kecil untuk rencana besarmu</small>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px"><span class="today">{{ now()->translatedFormat('l, d F Y') }}</span>
+                    <a class="secondary" style="padding:9px 12px;text-decoration:none;color:inherit" href="{{ route('profile.edit') }}">Profil</a>
+                    <form method="POST" action="{{ route('logout') }}">@csrf <button class="secondary" style="padding:9px 12px">Keluar</button>
+                    </form>
+                </div>
+            </header>
+            @if(session('success'))
+            <div class="flash">{{ session('success') }}
+            </div>@endif
+            <section class="welcome">
+                <div>
+                    <div class="eyebrow">Rencanakan dengan tenang
+                    </div>
+                    <h1>Hai, {{ auth()->user()->name }}! Siap atur harimu?
+                    </h1>
+                    <p>Satu tempat untuk semua hal penting dalam kehidupan kampusmu.
+                    </p>
+                </div>
+                <button class="primary" onclick="openCreate()">+ &nbsp;Tambah aktivitas</button>
+            </section>
+            <section class="stats">
+                <div class="stat">
+                    <div class="statlabel">Semua aktivitas
+                    </div>
+                    <div class="statnum">{{ $total }}<em>tercatat</em>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="statlabel">Perlu perhatian Â· 48 jam
+                    </div>
+                    <div class="statnum">{{ $upcoming }}<em>mendekat</em>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="statlabel">Sudah diselesaikan
+                    </div>
+                    <div class="statnum">{{ $done }}<em>dari {{ $total }}</em>
+                    </div>
+                </div>
+            </section>
+            <div class="content">
+                <section class="panel">
+                    <div class="panelhead">
+                        <h2>Daftar aktivitas
+                        </h2><span class="count">{{ $activities->count() }} aktivitas</span>
+                    </div>
+                    <form class="filters" method="GET">
+                        <input type="search" name="q" placeholder="Cari aktivitas..." value="{{ request('q') }}">
+                        <select name="category">
+                            <option value="">Semua kategori</option>
+                            @foreach (['Tugas', 'Kuliah', 'Organisasi', 'Praktikum', 'Janji temu', 'Lainnya'] as $cat)
+                                <option @selected(request('category') === $cat)>{{ $cat }}</option>
+                            @endforeach
+                        </select>
+                        <input aria-label="Filter tanggal" type="date" name="date" value="{{ request('date') }}">
+                        <select name="status" aria-label="Filter status">
+                        <option value="">Semua status</option>
+                        <option value="active" @selected(request('status')==='active')>Belum selesai</option>
+                        <option value="done" @selected(request('status')==='done')>Selesai</option>
+                        </select>
+                        <button type="submit">Terapkan</button>
+                        @if (request()->hasAny(['q', 'category', 'date', 'status']))
+                            <a href="{{ route('activities.index') }}">Reset</a>
+                        @endif
+                    </form>
+                    @forelse ($activities as $activity)
+                        <article class="activity">
+                            <form method="POST" action="{{ route('activities.toggle', $activity) }}">
+                                @csrf
+                                @method('PATCH')
+                                <button
+                                    class="check {{ $activity->is_done ? 'done' : '' }}"
+                                    aria-label="{{ $activity->is_done ? 'Tandai belum selesai' : 'Tandai selesai' }}"
+                                >@if ($activity->is_done)&#10003;@endif</button>
+                            </form>
+                            <div class="activity-main">
+                                <div class="activity-title {{ $activity->is_done ? 'isdone' : '' }}">{{ $activity->title }}</div>
+                                <div class="meta">
+                                    <span class="badge">{{ $activity->category }}</span>
+                                    <span class="badge priority-{{ $activity->priority }}">{{ $activity->priority }}</span>
+                                    @if ($activity->due_at)
+                                        <span class="badge {{ $activity->urgency === 'Terlambat' ? 'urgent' : ($activity->urgency === 'Segera' ? 'soon' : '') }}">
+                                            {{ $activity->urgency === 'Terlambat' ? 'Terlambat' : ($activity->urgency === 'Segera' ? 'Segera Â· ' : 'Deadline Â· ').$activity->due_at->translatedFormat('d M, H:i') }}
+                                        </span>
+                                    @endif
+                                </div>
+                                @if ($activity->description)
+                                    <div class="meta">{{ $activity->description }}</div>
+                                @endif
+                            </div>
+                            <div class="rowactions">
+                                <button class="iconbtn" type="button" onclick="editActivity({{ Js::from($activity) }})" title="Edit">Edit</button>
+                                <form method="POST" action="{{ route('activities.destroy', $activity) }}" onsubmit="return confirm('Hapus aktivitas ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="iconbtn" title="Hapus">Hapus</button>
+                                </form>
+                            </div>
+                        </article>
+                    @empty
+                        <div class="empty">
+                            <strong>Belum ada aktivitas di sini</strong>
+                            Tambahkan tugas atau kegiatan supaya semua rencanamu tercatat.
+                        </div>
+                    @endforelse
+                </section>
+                <aside class="panel side">
+                    <div>
+                        <h3>Rencana lebih ringan
+                        </h3>
+                        <div class="tip">
+                            <b>Mulai dari yang penting</b>
+                            <p>Beri prioritas tinggi pada tugas dengan deadline dekat agar mudah terlihat.
+                            </p>
+                        </div>
+                        <div class="tip">
+                            <b>Catat selagi ingat</b>
+                            <p>Masukkan kuliah, praktikum, rapat, dan janji temu di satu daftar.
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Progres selesai
+                        </h3>
+                        <div class="meta">{{ $done }} dari {{ $total }} aktivitas
+                        </div>
+                        <div class="progress"><i style="width:{{ $total ? round($done/$total*100) : 0 }}%"></i>
+                        </div>
+                        <div class="meta" style="margin-top:7px">{{ $total ? round($done/$total*100) : 0 }}% terselesaikan
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            <footer class="footnote">StudentPlan Â· sedikit lebih teratur, satu hari pada satu waktu.
+            </footer>
+        </main>
+        <div class="modal" id="activityModal" onclick="if(event.target===this)closeModal()">
+            <section class="dialog">
+                <div class="dialogtop">
+                    <h2 id="formTitle">Tambah aktivitas
+                    </h2>
+                    <button class="close" type="button" onclick="closeModal()">&times;</button>
+                </div>
+                @if ($errors->any())
+                    <p class="error">
+                        Data belum tersimpan: {{ $errors->first() }} Periksa kembali formulir; isian deadline tetap tersimpan.
+                    </p>
+                @endif
+                <form
+                    id="activityForm"
+                    data-mode="{{ $editingActivity ? 'edit' : 'create' }}"
+                    data-store-url="{{ route('activities.store') }}"
+                    data-has-errors="{{ $errors->any() ? 'true' : 'false' }}"
+                    method="POST"
+                    action="{{ $editingActivity ? route('activities.update', $editingActivity) : route('activities.store') }}"
+                >
+                    @csrf
+                    <input type="hidden" name="_method" id="formMethod" value="{{ $editingActivity ? 'PUT' : 'POST' }}">
+                    <input type="hidden" name="_activity_id" id="activityId" value="{{ old('_activity_id', $editingActivity?->id) }}">
+                    <div class="formgrid">
+                        <div class="field full">
+                            <label>Nama aktivitas</label>
+                            <input name="title" id="title" value="{{ old('title', $editingActivity?->title) }}" required maxlength="120" placeholder="Contoh: Kumpulkan laporan praktikum">
+                        </div>
+                        <div class="field">
+                            <label>Kategori</label>
+                            <select name="category" id="category" required>
+                                @foreach (['Tugas', 'Kuliah', 'Organisasi', 'Praktikum', 'Janji temu', 'Lainnya'] as $category)
+                                    <option value="{{ $category }}" @selected(old('category', $editingActivity?->category ?? 'Tugas') === $category)>
+                                        {{ $category }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Prioritas</label>
+                            <select name="priority" id="priority">
+                                <option @selected(old('priority', $editingActivity?->priority ?? 'Normal') === 'Normal')>Normal</option>
+                                <option @selected(old('priority', $editingActivity?->priority) === 'Tinggi')>Tinggi</option>
+                                <option @selected(old('priority', $editingActivity?->priority) === 'Rendah')>Rendah</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Waktu kegiatan</label>
+                            <div class="datecontrol">
+                                <input type="datetime-local" name="starts_at" id="starts_at" value="{{ old('starts_at', $editingActivity?->starts_at?->format('Y-m-d\\TH:i')) }}">
+                                <p class="datehelp">Atur tanggal dan waktu kegiatan di sini.</p>
+                                <button type="button" class="dateok" data-confirm-for="starts_at">Oke</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label>Deadline</label>
+                            <div class="datecontrol">
+                                <input type="datetime-local" name="due_at" id="due_at" value="{{ old('due_at', $editingActivity?->due_at?->format('Y-m-d\\TH:i')) }}">
+                                <p class="datehelp">Atur tanggal dan waktu deadline di sini.</p>
+                                <button type="button" class="dateok" data-confirm-for="due_at">Oke</button>
+                            </div>
+                        </div>
+                        <div class="field full">
+                            <label>Catatan (opsional)</label>
+                            <textarea name="description" id="description" rows="3" maxlength="1000" placeholder="Lokasi, bahan yang perlu disiapkan, atau detail lain">{{ old('description', $editingActivity?->description) }}</textarea>
+                        </div>
+                    </div>
+                    <div class="submitrow">
+                        <button type="button" class="secondary" onclick="closeModal()">Batal</button>
+                        <button class="primary">Simpan aktivitas</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+        <script src="{{ asset('js/studentplan.js') }}" defer></script>
+    </body>
+</html>
