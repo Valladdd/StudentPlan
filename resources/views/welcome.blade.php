@@ -11,14 +11,19 @@
     <body>
         <main class="shell">
             <header class="top">
-                <div class="brand">student<span>plan</span><small>ruang kecil untuk rencana besarmu</small>
-                </div>
-                <div style="display:flex;align-items:center;gap:12px"><span class="today">{{ now()->translatedFormat('l, d F Y') }}</span>
-                    <a class="secondary" style="padding:9px 12px;text-decoration:none;color:inherit" href="{{ route('profile.edit') }}">Profil</a>
-                    <form method="POST" action="{{ route('logout') }}">@csrf <button class="secondary" style="padding:9px 12px">Keluar</button>
-                    </form>
-                </div>
-            </header>
+    <a class="brand" href="{{ route('activities.index') }}">student<span>plan</span><small>ruang kecil untuk rencana besarmu</small></a>
+    <div class="header-actions">
+        <span class="today">{{ now()->translatedFormat('l, d F Y') }}</span>
+        <a class="profile-chip" href="{{ route('profile.edit') }}" aria-label="Buka profil {{ auth()->user()->name }}">
+            <span class="profile-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+            <span class="profile-copy"><strong>{{ auth()->user()->name }}</strong><small>{{ auth()->user()->email }}</small></span>
+        </a>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="logout-button" type="submit"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M8 3H4.5A1.5 1.5 0 0 0 3 4.5v11A1.5 1.5 0 0 0 4.5 17H8M12 14l4-4-4-4m4 4H7"/></svg>Keluar</button>
+        </form>
+    </div>
+</header>
             @if(session('success'))
             <div class="flash">{{ session('success') }}
             </div>@endif
@@ -144,7 +149,24 @@
                         <div class="meta" style="margin-top:7px">{{ $total ? round($done/$total*100) : 0 }}% terselesaikan
                         </div>
                     </div>
-                </aside>
+                    <section class="week-agenda" aria-labelledby="week-agenda-title">
+                        <div class="week-heading">
+                            <div><h3 id="week-agenda-title">Agenda 7 hari</h3><p>Yang perlu kamu siapkan</p></div>
+                            <span class="week-count">{{ $weekActivities->count() }}</span>
+                        </div>
+                        @forelse ($weekActivities as $weekActivity)
+                            @php($agendaAt = $weekActivity->starts_at ?? $weekActivity->due_at)
+                            <article class="week-item">
+                                <div class="week-date"><span>{{ $agendaAt->translatedFormat('D') }}</span><strong>{{ $agendaAt->format('d') }}</strong></div>
+                                <div class="week-item-copy">
+                                    <strong>{{ $weekActivity->title }}</strong>
+                                    <small>{{ $weekActivity->category }} · {{ $weekActivity->starts_at ? 'Jadwal' : 'Deadline' }} · {{ $agendaAt->translatedFormat('d M, H:i') }}</small>
+                                </div>
+                            </article>
+                        @empty
+                            <p class="week-empty">Belum ada agenda untuk 7 hari ke depan. Waktunya sedikit lebih lega.</p>
+                        @endforelse
+                    </section>                </aside>
             </div>
             <footer class="footnote">StudentPlan · sedikit lebih teratur, satu hari pada satu waktu.
             </footer>

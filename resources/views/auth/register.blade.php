@@ -1,3 +1,50 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daftar · StudentPlan</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:#202729;font:14px 'DM Sans',sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}.card{background:#fff;border:1px solid #e7ebe6;border-radius:20px;padding:34px;width:min(430px,100%);box-shadow:0 16px 50px #2544310d}.brand{font:800 24px Manrope;letter-spacing:-1px}.brand span{color:#497a66}.sub{color:#84908e;font-size:12px;margin-top:4px}.intro{margin:30px 0 20px}.intro h1{font:700 25px Manrope;margin:0 0 8px}.intro p{color:#84908e;margin:0}.field{margin:13px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:7px}.field input{width:100%;border:1px solid #e1e7e1;border-radius:10px;padding:12px}.submit{border:0;border-radius:10px;background:#497a66;color:white;font-weight:700;width:100%;padding:13px;cursor:pointer;margin-top:8px}.link{text-align:center;color:#77827d;font-size:12px;margin-top:20px}.link a{color:#497a66;font-weight:700}.error{color:#ae5144;font-size:12px;margin-top:5px}
-</style></head><body><main class="card"><div class="brand">student<span>plan</span></div><div class="sub">ruang kecil untuk rencana besarmu</div><div class="intro"><h1>Buat akun StudentPlan</h1><p>Mulai simpan jadwal dan deadline dalam satu tempat.</p></div><form method="POST" action="{{ route('register.store') }}">@csrf<div class="field"><label for="name">Nama</label><input id="name" name="name" value="{{ old('name') }}" autocomplete="name" required>@error('name')<div class="error">{{ $message }}</div>@enderror</div><div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required>@error('email')<div class="error">{{ $message }}</div>@enderror</div><div class="field"><label for="password">Kata sandi (minimal 8 karakter)</label><input id="password" name="password" type="password" autocomplete="new-password" required>@error('password')<div class="error">{{ $message }}</div>@enderror</div><div class="field"><label for="password_confirmation">Ulangi kata sandi</label><input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required></div><button class="submit">Buat akun</button></form><div class="link">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></div></main></body></html>
+@extends('auth.layout')
+
+@section('title', 'Buat akun')
+
+@section('content')
+    <header class="auth-intro">
+        <h2>Buat akun StudentPlan</h2>
+        <p>Mulai catat kegiatan kampusmu dalam satu daftar.</p>
+    </header>
+
+    <form method="POST" action="{{ route('register.store') }}">
+        @csrf
+        <div class="field">
+            <label for="name">Nama</label>
+            <input id="name" name="name" value="{{ old('name') }}" autocomplete="name" maxlength="100" required autofocus>
+            @error('name')<div class="error">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="email" required>
+            @error('email')<div class="error">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="field">
+            <label for="password">Kata sandi <span style="font-weight:400">(minimal 8 karakter)</span></label>
+            <div class="password-control">
+                <input id="password" name="password" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-toggle="password" aria-controls="password" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+            </div>
+            @error('password')<div class="error">{{ $message }}</div>@enderror
+        </div>
+
+        <div class="field">
+            <label for="password_confirmation">Ulangi kata sandi</label>
+            <div class="password-control">
+                <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-toggle="password_confirmation" aria-controls="password_confirmation" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+            </div>
+        </div>
+
+        <button class="primary auth-submit" type="submit">Buat akun</button>
+    </form>
+
+    <p class="auth-link">Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+@endsection
+
+@push('scripts')
+    <script src="{{ asset('js/password-toggle.js') }}" defer></script>
+@endpush

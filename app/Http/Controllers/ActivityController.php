@@ -33,10 +33,22 @@ class ActivityController extends Controller
         $editingActivity = $request->old('_activity_id')
             ? $request->user()->activities()->find($request->old('_activity_id'))
             : null;
+        $weekStart = now()->startOfDay();
+        $weekEnd = now()->addDays(7)->endOfDay();
+        $weekActivities = $request->user()->activities()
+            ->where('is_done', false)
+            ->where(function ($query) use ($weekStart, $weekEnd) {
+                $query->whereBetween('starts_at', [$weekStart, $weekEnd])
+                    ->orWhereBetween('due_at', [$weekStart, $weekEnd]);
+            })
+            ->orderByRaw('COALESCE(starts_at, due_at) asc')
+            ->limit(5)
+            ->get();
 
         return view('welcome', [
             'activities' => $activities,
             'editingActivity' => $editingActivity,
+            'weekActivities' => $weekActivities,
             'total' => (clone $userActivities)->count(),
             'done' => (clone $userActivities)->where('is_done', true)->count(),
             'upcoming' => (clone $userActivities)

@@ -12,7 +12,7 @@
     <main class="wrap">
         <header class="top">
             <a class="brand" href="{{ route('activities.index') }}">student<span>plan</span></a>
-            <a class="back" href="{{ route('activities.index') }}">Kembali ke jadwal</a>
+            <div class="profile-header-actions"><a class="back" href="{{ route('activities.index') }}">Kembali ke jadwal</a><form method="POST" action="{{ route('logout') }}">@csrf<button class="logout-button" type="submit">Keluar</button></form></div>
         </header>
 
         <section class="profile-hero">
@@ -20,7 +20,7 @@
             <div>
                 <span class="eyebrow">Profil mahasiswa</span>
                 <h1>{{ $user->name }}</h1>
-                <p>Lengkapi profil kampusmu agar semua rencana kuliah tersusun dalam satu tempat.</p>
+                <p class="profile-email">{{ $user->email }}</p><p>Lengkapi profil kampusmu agar semua rencana kuliah tersusun dalam satu tempat.</p>
             </div>
         </section>
 
