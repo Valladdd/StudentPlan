@@ -166,9 +166,9 @@ a { color: inherit; }
 }
 @media (max-width: 560px) {
     .shell { padding: 22px 15px 36px; }
-    .top { align-items: flex-start; margin-bottom: 34px; }
-    .top > div:last-child { flex-wrap: wrap; justify-content: flex-end; }
-    .today { max-width: 100%; padding: 8px 9px; font-size: 10px; }
+    .top { align-items: flex-start; flex-wrap: wrap; margin-bottom: 34px; }
+    .top > div:last-child { min-width: 0; flex: 1 1 220px; flex-wrap: wrap; justify-content: flex-end; }
+    .today { max-width: 100%; padding: 8px 9px; font-size: 10px; white-space: normal; }
     .top .secondary { min-height: 34px; padding: 7px 9px !important; font-size: 10px; }
     .welcome { align-items: flex-start; flex-direction: column; gap: 13px; }
     .welcome p { max-width: 310px; font-size: 12px; line-height: 1.5; }

@@ -45,9 +45,10 @@ body {
 }
 
 .back {
-    color: var(--green);
+    color: var(--white);
     font-weight: 700;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .profile-hero {
@@ -233,6 +234,8 @@ body {
     }
 
     .top {
+        flex-wrap: wrap;
+        gap: 12px;
         margin-bottom: 20px;
     }
 
@@ -258,6 +261,10 @@ body {
         font-size: 19px;
     }
 
+    .back {
+        text-align: center;
+    }
+
     .grid {
         grid-template-columns: 1fr;
     }
@@ -267,8 +274,4 @@ body {
     }
 }
 
-.profile-header-actions { display: flex; align-items: center; gap: 12px; }
-.profile-header-actions form { margin: 0; }
-.profile-header-actions .logout-button { display: inline-flex; min-height: 36px; align-items: center; justify-content: center; padding: 8px 11px; border: 1px solid #e9c9c3; border-radius: 7px; background: #fff8f6; color: #a44339; font: 700 11px 'DM Sans', sans-serif; cursor: pointer; }
-.profile-header-actions .logout-button:hover { border-color: #dbaaa1; background: #f9e9e5; }
 .profile-hero .profile-email { margin: 3px 0 7px; color: #315b48; font-size: 12px; font-weight: 600; }
