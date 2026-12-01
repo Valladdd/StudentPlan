@@ -74,7 +74,8 @@
                 </div>
             </section>
             <div class="content">
-                <section class="panel">
+    <div class="activity-column">
+    <section class="panel">
                     <div class="panelhead">
                         <h2>Daftar aktivitas
                         </h2><span class="count">{{ $activities->count() }} aktivitas</span>
@@ -139,51 +140,54 @@
                         </div>
                     @endforelse
                 </section>
-                <aside class="panel side">
-                    <div>
-                        <h3>Rencana lebih ringan
-                        </h3>
-                        <div class="tip">
-                            <b>Mulai dari yang penting</b>
-                            <p>Beri prioritas tinggi pada tugas dengan deadline dekat agar mudah terlihat.
-                            </p>
-                        </div>
-                        <div class="tip">
-                            <b>Catat selagi ingat</b>
-                            <p>Masukkan kuliah, praktikum, rapat, dan janji temu di satu daftar.
-                            </p>
-                        </div>
-                    </div>
-                    <div>
-                        <h3>Progres selesai
-                        </h3>
-                        <div class="meta">{{ $done }} dari {{ $total }} aktivitas
-                        </div>
-                        <div class="progress"><i style="width:{{ $total ? round($done/$total*100) : 0 }}%"></i>
-                        </div>
-                        <div class="meta" style="margin-top:7px">{{ $total ? round($done/$total*100) : 0 }}% terselesaikan
-                        </div>
-                    </div>
-                    <section class="week-agenda" aria-labelledby="week-agenda-title">
-                        <div class="week-heading">
-                            <div><h3 id="week-agenda-title">Agenda 7 hari</h3><p>Yang perlu kamu siapkan</p></div>
-                            <span class="week-count">{{ $weekActivities->count() }}</span>
-                        </div>
-                        @forelse ($weekActivities as $weekActivity)
-                            @php($agendaAt = $weekActivity->starts_at ?? $weekActivity->due_at)
-                            <article class="week-item">
-                                <div class="week-date"><span>{{ $agendaAt->translatedFormat('D') }}</span><strong>{{ $agendaAt->format('d') }}</strong></div>
-                                <div class="week-item-copy">
-                                    <strong>{{ $weekActivity->title }}</strong>
-                                    <small>{{ $weekActivity->category }} · {{ $weekActivity->starts_at ? 'Jadwal' : 'Deadline' }} · {{ $agendaAt->translatedFormat('d M, H:i') }}</small>
-                                </div>
-                            </article>
-                        @empty
-                            <p class="week-empty">Belum ada agenda untuk 7 hari ke depan. Waktunya sedikit lebih lega.</p>
-                        @endforelse
-                    </section>                </aside>
+        <section class="progress-panel" aria-labelledby="progress-title">
+            <div class="progress-head">
+                <div>
+                    <span class="progress-kicker">LANGKAH KECIL, PROGRES NYATA</span>
+                    <h2 id="progress-title">Progres selesai</h2>
+                    <p>{{ $done }} dari {{ $total }} aktivitas sudah beres</p>
+                </div>
+                <strong class="progress-percent">{{ $total ? round($done / $total * 100) : 0 }}<span>%</span></strong>
             </div>
-            <footer class="footnote">StudentPlan · sedikit lebih teratur, satu hari pada satu waktu.
+            <div class="progress"><i role="progressbar" aria-label="Progres aktivitas selesai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $total ? round($done / $total * 100) : 0 }}" style="width:{{ $total ? round($done / $total * 100) : 0 }}%"></i></div>
+        </section>
+    </div>
+    <aside class="panel side">
+        <div>
+            <h3>Rencana lebih ringan</h3>
+            <div class="tip">
+                <b>Mulai dari yang penting</b>
+                <p>Beri prioritas tinggi pada tugas dengan deadline dekat agar mudah terlihat.</p>
+            </div>
+            <div class="tip">
+                <b>Catat selagi ingat</b>
+                <p>Masukkan kuliah, praktikum, rapat, dan janji temu di satu daftar.</p>
+            </div>
+        </div>
+        <section class="week-agenda" aria-labelledby="week-agenda-title">
+            <div class="week-heading">
+                <div>
+                    <h3 id="week-agenda-title">Agenda 7 hari</h3>
+                    <p>Yang perlu kamu siapkan</p>
+                </div>
+                <span class="week-count">{{ $weekActivities->count() }}</span>
+            </div>
+            @forelse ($weekActivities as $weekActivity)
+                @php($agendaAt = $weekActivity->starts_at ?? $weekActivity->due_at)
+                <article class="week-item">
+                    <div class="week-date"><span>{{ $agendaAt->translatedFormat('D') }}</span><strong>{{ $agendaAt->format('d') }}</strong></div>
+                    <div class="week-item-copy">
+                        <strong>{{ $weekActivity->title }}</strong>
+                        <small>{{ $weekActivity->category }} · {{ $weekActivity->starts_at ? 'Jadwal' : 'Deadline' }} · {{ $agendaAt->translatedFormat('d M, H:i') }}</small>
+                    </div>
+                </article>
+            @empty
+                <p class="week-empty">Belum ada agenda untuk 7 hari ke depan. Waktunya sedikit lebih lega.</p>
+            @endforelse
+        </section>
+    </aside>
+</div>
+<footer class="footnote">StudentPlan · sedikit lebih teratur, satu hari pada satu waktu.
             </footer>
         </main>
         <div class="modal" id="activityModal" onclick="if(event.target===this)closeModal()">
