@@ -24,9 +24,24 @@
         </form>
     </div>
 </header>
-            @if(session('success'))
-            <div class="flash">{{ session('success') }}
-            </div>@endif
+            @if (session('completion'))
+    <div class="completion-toast" role="status" aria-live="polite">
+        <span class="completion-mark" aria-hidden="true">✓</span>
+        <span class="completion-copy">
+            <strong>{{ session('completion.completed') ? 'Aktivitas selesai' : 'Aktivitas dikembalikan' }}</strong>
+            <small>{{ session('completion.title') }}</small>
+        </span>
+        @if (session('completion.completed'))
+            <form method="POST" action="{{ route('activities.toggle', session('completion.id')) }}">
+                @csrf
+                @method('PATCH')
+                <button class="undo-button" type="submit">Urungkan</button>
+            </form>
+        @endif
+    </div>
+@elseif (session('success'))
+    <div class="flash" role="status">{{ session('success') }}</div>
+@endif
             <section class="welcome">
                 <div>
                     <div class="eyebrow">Rencanakan dengan tenang
@@ -84,7 +99,7 @@
                         @endif
                     </form>
                     @forelse ($activities as $activity)
-                        <article class="activity">
+                        <article class="activity {{ session('completion.completed') && (int) session('completion.id') === $activity->id ? 'just-completed' : '' }}">
                             <form method="POST" action="{{ route('activities.toggle', $activity) }}">
                                 @csrf
                                 @method('PATCH')

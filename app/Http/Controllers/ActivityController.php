@@ -76,9 +76,14 @@ class ActivityController extends Controller
     public function toggle(Request $request, Activity $activity)
     {
         $this->ensureOwner($request, $activity);
-        $activity->update(['is_done' => ! $activity->is_done]);
+        $completed = ! $activity->is_done;
+        $activity->update(['is_done' => $completed]);
 
-        return back()->with('success', 'Status aktivitas diperbarui.');
+        return back()->with('completion', [
+            'id' => $activity->id,
+            'title' => $activity->title,
+            'completed' => $completed,
+        ]);
     }
 
     public function destroy(Request $request, Activity $activity)

@@ -228,3 +228,21 @@ a { color: inherit; }
     .profile-chip { padding-right: 5px; }
     .profile-copy { display: none; }
 }
+/* Gentle feedback when an activity is completed */
+.completion-toast { display: flex; align-items: center; gap: 11px; margin: -30px 0 20px; padding: 11px 13px; border: 1px solid #d6e3d6; border-radius: 8px; background: #edf3eb; color: #315b48; animation: toastArrive .24s ease-out both; }
+.completion-mark { display: grid; width: 25px; height: 25px; flex: 0 0 25px; place-items: center; border-radius: 50%; background: #315b48; color: white; font-size: 13px; font-weight: 700; }
+.completion-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.completion-copy strong { font-size: 11px; }
+.completion-copy small { overflow: hidden; color: #667667; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.completion-toast form { margin: 0; }
+.undo-button { padding: 6px 9px; border: 1px solid #c8d8c8; border-radius: 6px; background: #fffefa; color: #315b48; font-size: 10px; font-weight: 700; cursor: pointer; }
+.undo-button:hover { background: #e2ecdf; }
+.activity.just-completed { border-radius: 7px; animation: completedRow .85s ease-out both; }
+.activity.just-completed .check.done { animation: completedCheck .34s cubic-bezier(.2,.8,.2,1.2) both; }
+.modal.open { animation: modalBackdrop .18s ease-out both; }
+.modal.open .dialog { animation: dialogEnter .22s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes toastArrive { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes completedRow { 0% { background: #edf3eb; } 100% { background: transparent; } }
+@keyframes completedCheck { 0% { transform: scale(.75); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes modalBackdrop { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialogEnter { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
