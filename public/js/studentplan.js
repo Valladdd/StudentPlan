@@ -2,21 +2,8 @@ const modal = document.getElementById('activityModal');
 const form = document.getElementById('activityForm');
 const dateFields = ['starts_at', 'due_at'];
 
-function setDateConfirmation(id, confirmed) {
-    const field = document.getElementById(id);
-    const button = document.querySelector(`[data-confirm-for="${id}"]`);
-
-    button.classList.toggle('visible', Boolean(field.value));
-    button.classList.toggle('confirmed', confirmed);
-    button.textContent = 'Oke';
-    field.dataset.confirmed = confirmed ? 'true' : 'false';
-}
-
 function openCreate() {
-    if (form.dataset.mode === 'edit') {
-        form.reset();
-        dateFields.forEach((id) => setDateConfirmation(id, false));
-    }
+    if (form.dataset.mode === 'edit') form.reset();
 
     form.dataset.mode = 'create';
     form.action = form.dataset.storeUrl;
@@ -45,38 +32,12 @@ function editActivity(activity) {
     for (const field of dateFields) {
         const value = activity[field] ? activity[field].slice(0, 16) : '';
         document.getElementById(field).value = value;
-        setDateConfirmation(field, true);
     }
 
     modal.classList.add('open');
 }
 
-dateFields.forEach((id) => {
-    document.getElementById(id).addEventListener('input', () => {
-        setDateConfirmation(id, false);
-    });
-
-    document.querySelector(`[data-confirm-for="${id}"]`).addEventListener('click', () => {
-        setDateConfirmation(id, true);
-    });
-});
-
-form.addEventListener('submit', (event) => {
-    const pendingDate = dateFields.find((id) => {
-        const field = document.getElementById(id);
-        return field.value && field.dataset.confirmed !== 'true';
-    });
-
-    if (pendingDate) {
-        event.preventDefault();
-        document.querySelector(`[data-confirm-for="${pendingDate}"]`).focus();
-    }
-});
-
 if (form.dataset.hasErrors === 'true') {
-    dateFields.forEach((id) => {
-        setDateConfirmation(id, Boolean(document.getElementById(id).value));
-    });
     modal.classList.add('open');
 }
 

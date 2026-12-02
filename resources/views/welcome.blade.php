@@ -240,16 +240,14 @@
                             <label>Waktu kegiatan</label>
                             <div class="datecontrol">
                                 <input type="datetime-local" name="starts_at" id="starts_at" value="{{ old('starts_at', $editingActivity?->starts_at?->format('Y-m-d\\TH:i')) }}">
-                                <p class="datehelp">Atur tanggal dan waktu kegiatan di sini.</p>
-                                <button type="button" class="dateok" data-confirm-for="starts_at">Oke</button>
+                                <p class="datehelp">Pilihan tanggal langsung masuk ke formulir.</p>
                             </div>
                         </div>
                         <div class="field">
                             <label>Deadline</label>
                             <div class="datecontrol">
                                 <input type="datetime-local" name="due_at" id="due_at" value="{{ old('due_at', $editingActivity?->due_at?->format('Y-m-d\\TH:i')) }}">
-                                <p class="datehelp">Atur tanggal dan waktu deadline di sini.</p>
-                                <button type="button" class="dateok" data-confirm-for="due_at">Oke</button>
+                                <p class="datehelp">Pilihan tanggal langsung masuk ke formulir.</p>
                             </div>
                         </div>
                         <div class="field full">
