@@ -75,6 +75,17 @@
             </section>
             <div class="content">
     <div class="activity-column">
+        <section class="progress-panel" aria-labelledby="progress-title">
+            <div class="progress-head">
+                <div>
+                    <span class="progress-kicker">LANGKAH KECIL, PROGRES NYATA</span>
+                    <h2 id="progress-title">Progres selesai</h2>
+                    <p>{{ $done }} dari {{ $total }} aktivitas sudah beres</p>
+                </div>
+                <strong class="progress-percent">{{ $total ? round($done / $total * 100) : 0 }}<span>%</span></strong>
+            </div>
+            <div class="progress"><i role="progressbar" aria-label="Progres aktivitas selesai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $total ? round($done / $total * 100) : 0 }}" style="width:{{ $total ? round($done / $total * 100) : 0 }}%"></i></div>
+        </section>
     <section class="panel">
                     <div class="panelhead">
                         <h2>Daftar aktivitas
@@ -140,17 +151,6 @@
                         </div>
                     @endforelse
                 </section>
-        <section class="progress-panel" aria-labelledby="progress-title">
-            <div class="progress-head">
-                <div>
-                    <span class="progress-kicker">LANGKAH KECIL, PROGRES NYATA</span>
-                    <h2 id="progress-title">Progres selesai</h2>
-                    <p>{{ $done }} dari {{ $total }} aktivitas sudah beres</p>
-                </div>
-                <strong class="progress-percent">{{ $total ? round($done / $total * 100) : 0 }}<span>%</span></strong>
-            </div>
-            <div class="progress"><i role="progressbar" aria-label="Progres aktivitas selesai" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $total ? round($done / $total * 100) : 0 }}" style="width:{{ $total ? round($done / $total * 100) : 0 }}%"></i></div>
-        </section>
     </div>
     <aside class="panel side">
         <div>
