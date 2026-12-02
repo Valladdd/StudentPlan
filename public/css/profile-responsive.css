@@ -1,0 +1,88 @@
+/* Tablet */
+@media (max-width: 760px) {
+    .wrap {
+        width: min(680px, 100%);
+    }
+
+    .grid {
+        gap: 12px;
+    }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+    body {
+        padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    .top {
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .profile-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .profile-hero,
+    .card {
+        padding: 17px;
+    }
+
+    .profile-hero {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .profile-hero h1 {
+        font-size: 23px;
+        overflow-wrap: anywhere;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+        font-size: 16px;
+    }
+
+    .actions {
+        bottom: 8px;
+        padding: 8px;
+    }
+
+    .button {
+        flex: 1;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .profile-header-actions .button {
+        flex: 0 1 auto;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+    .profile-hero,
+    .card {
+        padding: 14px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .actions {
+        gap: 6px;
+    }
+}

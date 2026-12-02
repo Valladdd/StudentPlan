@@ -1,0 +1,330 @@
+/* Tablet and compact laptop layouts */
+@media (max-width: 960px) {
+    .shell {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+
+    .content {
+        grid-template-columns: minmax(0, 1fr) 260px;
+    }
+
+    .filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .filters input[type='search'] {
+        grid-column: 1 / -1;
+    }
+}
+
+/* iPad portrait and narrower laptop windows */
+@media (max-width: 790px) {
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Stacked sign-in layout for tablets */
+@media (max-width: 760px) {
+    .auth-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-story {
+        min-height: 250px;
+    }
+
+    .auth-panel {
+        min-height: 400px;
+    }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+    .shell {
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+        padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    }
+
+    .top {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .top > .brand {
+        width: 100%;
+        text-align: center;
+    }
+
+    .header-actions {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 7px;
+    }
+
+    .today {
+        white-space: normal;
+    }
+
+    .welcome {
+        min-height: 205px;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        padding: 24px 20px;
+        text-align: center;
+    }
+
+    .welcome h1 {
+        font-size: clamp(27px, 8vw, 32px);
+        overflow-wrap: anywhere;
+    }
+
+    .welcome p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .welcome .primary {
+        width: min(100%, 260px);
+        white-space: normal;
+    }
+
+    .stats {
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat {
+        text-align: center;
+    }
+
+    .stat:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .content {
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+        gap: 10px;
+    }
+
+    .activity-column,
+    .side {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .panel,
+    .progress-panel {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .panelhead,
+    .progress-head {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .panelhead {
+        flex-wrap: wrap;
+    }
+
+    .progress-head {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .filters {
+        width: min(100%, 380px);
+        margin-right: auto;
+        margin-left: auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .filters input[type='search'] {
+        grid-column: auto;
+    }
+
+    .filters input,
+    .filters select,
+    .filters button,
+    .filters a {
+        width: 100%;
+        min-height: 44px;
+        font-size: 14px;
+    }
+
+    .activity {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr);
+        align-items: start;
+        gap: 8px 9px;
+        padding-right: 5px;
+        padding-left: 5px;
+    }
+
+    .activity > form {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .activity-main,
+    .activity-title,
+    .meta {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .activity-main {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .rowactions {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    .iconbtn {
+        min-width: 42px;
+        min-height: 40px;
+    }
+
+    .side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .formgrid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .modal {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .dialog {
+        width: 100%;
+        max-height: calc(100svh - 20px);
+        padding: 18px;
+    }
+
+    .dialog .field input,
+    .dialog .field select,
+    .dialog .field textarea {
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .auth-page {
+        align-items: center;
+        justify-items: center;
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    .auth-layout {
+        width: min(100%, 420px);
+        min-height: 0;
+        margin-right: auto;
+        margin-left: auto;
+        justify-self: center;
+    }
+
+    .auth-story,
+    .auth-panel {
+        width: 100%;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .auth-story {
+        min-height: 220px;
+        padding: 21px;
+    }
+
+    .auth-panel {
+        min-height: 380px;
+        padding: 30px 21px 34px;
+    }
+
+    .auth-card .field input {
+        font-size: 16px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+    .shell {
+        padding-right: max(12px, env(safe-area-inset-right));
+        padding-left: max(12px, env(safe-area-inset-left));
+    }
+
+    .welcome {
+        min-height: 0;
+        padding: 22px 18px;
+    }
+
+    .welcome .primary {
+        width: min(100%, 260px);
+        align-self: center;
+        white-space: normal;
+    }
+
+    .auth-story {
+        min-height: 190px;
+    }
+
+    .story-copy h1 {
+        font-size: 27px;
+    }
+
+    .auth-panel {
+        padding: 26px 17px 30px;
+    }
+}
+
+@media (max-width: 360px) {
+    .panel,
+    .progress-panel {
+        padding: 12px;
+    }
+
+    .activity {
+        gap: 7px;
+    }
+
+    .auth-page {
+        padding: 8px;
+    }
+
+    .auth-panel {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+}
